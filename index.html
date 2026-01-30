@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolución de los Lenguajes de Programación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid #ff6b6b;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        nav {
+            background-color: #34495e;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 5px 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #ff6b6b;
+            transform: scale(1.1);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        h3 {
+            color: #34495e;
+            font-size: 1.8em;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 5px solid #e74c3c;
+        }
+
+        h4 {
+            color: #16a085;
+            font-size: 1.4em;
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 1.1em;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .generation-section {
+            background-color: #f8f9fa;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border-left: 6px solid #3498db;
+        }
+
+        .language-card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .year-badge {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        ul.features {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul.features li {
+            padding: 8px 0 8px 30px;
+            position: relative;
+            font-size: 1.05em;
+        }
+
+        ul.features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        ul.bullet-list {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        ul.bullet-list li {
+            margin: 8px 0;
+            font-size: 1.05em;
+        }
+
+        .timeline {
+            background: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .timeline h3 {
+            color: white;
+            border-left-color: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        table th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        table tr:hover {
+            background-color: #e8f4f8;
+        }
+
+        .highlight-box {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .info-box {
+            background-color: #d1ecf1;
+            border-left: 5px solid #0c5460;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .link-external {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .link-external:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖥️ Evolución de los Lenguajes de Programación</h1>
+            <p>Un recorrido histórico desde el código máquina hasta la actualidad</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#introduccion">Introducción</a></li>
+                <li><a href="#generaciones">Generaciones</a></li>
+                <li><a href="#lenguajes-clasicos">Lenguajes Clásicos</a></li>
+                <li><a href="#lenguajes-modernos">Lenguajes Modernos</a></li>
+                <li><a href="#comparacion">Comparación</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <section id="introduccion">
+                <div class="intro">
+                    <h2>Introducción</h2>
+                    <p>Los lenguajes de programación son el medio por el cual los desarrolladores comunican instrucciones a las computadoras. Desde los primeros días de la informática, cuando los programadores trabajaban directamente con código binario, hasta los sofisticados lenguajes de alto nivel actuales, la evolución ha sido extraordinaria.</p>
+                    
+                    <p>El conjunto de órdenes e instrucciones que se dan al ordenador para que resuelva un problema o ejecute una determinada misión recibe el nombre de <strong>programa</strong>. En los primeros tiempos de la informática, la programación se efectuaba en el único lenguaje que entiende el microprocesador: su propio código binario, también denominado <em>lenguaje máquina</em>.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>¿Sabías que...?</h4>
+                    <ul class="bullet-list">
+                        <li>Existen centenares de lenguajes de programación, aunque solo unos pocos son ampliamente utilizados</li>
+                        <li>La programación en lenguaje máquina era extremadamente lenta y propensa a errores</li>
+                        <li>Los primeros traductores fueron desarrollados para convertir código de ensamblaje a código máquina</li>
+                        <li>La elección entre intérprete y compilador afecta significativamente el rendimiento del programa</li>
+                    </ul>
+                </div>
+
+                <h3>Intérpretes vs Compiladores</h3>
+                <p>Antes de explorar los lenguajes de programación, es fundamental comprender cómo se traducen al código binario que entiende el ordenador:</p>
+
+                <div class="language-card">
+                    <h4>🔄 Intérpretes</h4>
+                    <ul class="features">
+                        <li>Traducen instrucción por instrucción en tiempo de ejecución</li>
+                        <li>Favorecen la interactividad y depuración rápida</li>
+                        <li>Permiten ejecutar código inmediatamente</li>
+                        <li>Requieren estar presentes durante la ejecución del programa</li>
+                        <li>Ejemplos: BASIC, LOGO, Python (modo interactivo)</li>
+                    </ul>
+                </div>
+
+                <div class="language-card">
+                    <h4>⚙️ Compiladores</h4>
+                    <ul class="features">
+                        <li>Traducen todo el programa de una vez antes de ejecutarlo</li>
+                        <li>Generan un programa ejecutable independiente</li>
+                        <li>Ofrecen mayor rapidez en la ejecución</li>
+                        <li>Liberan recursos de memoria tras la compilación</li>
+                        <li>Ejemplos: PASCAL, FORTRAN, COBOL, C, C++</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="generaciones">
+                <h2>Las Generaciones de Lenguajes de Programación</h2>
+
+                <div class="generation-section">
+                    <h3>Primera Generación (1GL) - Lenguaje Máquina</h3>
+                    <span class="year-badge">1940s-1950s</span>
+                    
+                    <p><strong>Características:</strong></p>
+                    <ul class="features">
+                        <li>Código binario puro (0s y 1s)</li>
+                        <li>Directamente ejecutable por el procesador</li>
+                        <li>Específico para cada tipo de hardware</li>
+                        <li>Extremadamente difícil de escribir y depurar</li>
+                        <li>Requiere conocer las direcciones de memoria exactas</li>
+                    </ul>
+
+                    <p><strong>Funcionamiento:</strong> Los programadores debían escribir secuencias de dígitos binarios que representaban instrucciones específicas del procesador. Cada tipo de procesador tenía su propio conjunto de instrucciones.</p>
+
+                    <div class="info-box">
+                        <strong>Ejemplo:</strong> Una simple operación de suma podría verse como: <code>10110000 01100001</code>
+                    </div>
+                </div>
+
+                <div class="generation-section">
+                    <h3>Segunda Generación (2GL) - Lenguaje Ensamblador</h3>
+                    <span class="year-badge">Principios de 1950s</span>
+                    
+                    <p><strong>Características:</strong></p>
+                    <ul class="features">
+                        <li>Utiliza mnemónicos en lugar de código binario (ADD, MOVE, STORE)</li>
+                        <li>Requiere un ensamblador para traducir a código máquina</li>
+                        <li>Permite usar etiquetas en lugar de direcciones de memoria</li>
+                        <li>Aún muy dependiente del hardware específico</li>
+                        <li>Mayor legibilidad que el lenguaje máquina</li>
+                    </ul>
+
+                    <p><strong>Funcionamiento:</strong> El código de ensamblaje usa abreviaturas mnemotécnicas que son más fáciles de recordar. Un programa llamado ensamblador (ASSEMBLER) traduce estas instrucciones al código máquina correspondiente.</p>
+
+                    <p><strong>Evolución:</strong> Al principio, la traducción se realizaba manualmente, pero pronto se desarrollaron programas traductores automáticos que facilitaron enormemente el trabajo del programador.</p>
+                </div>
+
+                <div class="generation-section">
+                    <h3>Tercera Generación (3GL) - Lenguajes de Alto Nivel</h3>
+                    <span class="year-badge">1950s-presente</span>
+                    
+                    <p><strong>Características:</strong></p>
+                    <ul class="features">
+                        <li>Sintaxis más cercana al lenguaje humano</li>
+                        <li>Independientes de la arquitectura del hardware (portables)</li>
+                        <li>Permiten abstracciones y estructuras de control avanzadas</li>
+                        <li>Requieren compiladores o intérpretes sofisticados</li>
+                        <li>Facilitan el desarrollo y mantenimiento de programas complejos</li>
+                    </ul>
+
+                    <p><strong>Funcionamiento:</strong> Estos lenguajes tienen una estructura que se adapta más al pensamiento humano. Incluyen conceptos como variables, funciones, bucles y estructuras de control que hacen la programación más intuitiva.</p>
+
+                    <p><strong>Ejemplos principales:</strong></p>
+                    <ul class="bullet-list">
+                        <li><strong>FORTRAN</strong> - Cálculo científico</li>
+                        <li><strong>COBOL</strong> - Aplicaciones de negocios</li>
+                        <li><strong>BASIC</strong> - Educación y uso general</li>
+                        <li><strong>C</strong> - Sistemas y aplicaciones generales</li>
+                        <li><strong>Pascal</strong> - Educación en programación estructurada</li>
+                        <li><strong>Java</strong> - Aplicaciones multiplataforma</li>
+                    </ul>
+                </div>
+
+                <div class="generation-section">
+                    <h3>Cuarta Generación (4GL) - Lenguajes Especializados</h3>
+                    <span class="year-badge">1970s-presente</span>
+                    
+                    <p><strong>Características:</strong></p>
+                    <ul class="features">
+                        <li>Orientados a dominios específicos (bases de datos, estadística)</li>
+                        <li>Mayor nivel de abstracción que los 3GL</li>
+                        <li>Muchas operaciones complejas en pocas líneas de código</li>
+                        <li>Menor control sobre detalles de implementación</li>
+                        <li>Enfocados en "qué hacer" más que en "cómo hacerlo"</li>
+                    </ul>
+
+                    <p><strong>Ejemplos:</strong></p>
+                    <ul class="bullet-list">
+                        <li><strong>SQL</strong> - Consultas de bases de datos</li>
+                        <li><strong>MATLAB</strong> - Cálculo numérico y visualización</li>
+                        <li><strong>R</strong> - Análisis estadístico</li>
+                        <li><strong>RPG</strong> - Generación de reportes empresariales</li>
+                    </ul>
+                </div>
+
+                <div class="generation-section">
+                    <h3>Quinta Generación (5GL) - Lenguajes Declarativos</h3>
+                    <span class="year-badge">1980s-presente</span>
+                    
+                    <p><strong>Características:</strong></p>
+                    <ul class="features">
+                        <li>Basados en lógica e inteligencia artificial</li>
+                        <li>El programador describe el problema, no la solución</li>
+                        <li>El sistema determina cómo resolver el problema</li>
+                        <li>Utilizan reglas de inferencia y bases de conocimiento</li>
+                        <li>Aplicaciones en sistemas expertos y razonamiento lógico</li>
+                    </ul>
+
+                    <p><strong>Ejemplos:</strong></p>
+                    <ul class="bullet-list">
+                        <li><strong>PROLOG</strong> - Programación lógica</li>
+                        <li><strong>LISP</strong> - Procesamiento de listas e IA</li>
+                        <li><strong>Mercury</strong> - Programación lógica funcional</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="lenguajes-clasicos">
+                <h2>Lenguajes de Programación Clásicos</h2>
+
+                <div class="timeline">
+                    <h3>Línea Temporal 1950-1980</h3>
+                    <ul class="bullet-list">
+                        <li><strong>1957</strong> - FORTRAN</li>
+                        <li><strong>1959</strong> - COBOL</li>
+                        <li><strong>1964</strong> - BASIC</li>
+                        <li><strong>1967</strong> - LOGO</li>
+                        <li><strong>1970</strong> - PASCAL</li>
+                        <li><strong>1972</strong> - C</li>
+                        <li><strong>1972</strong> - PROLOG</li>
+                        <li><strong>1975-1983</strong> - ADA</li>
+                    </ul>
+                </div>
+
+                <div class="language-card">
+                    <h3>FORTRAN (1957)</h3>
+                    <span class="year-badge">FORmula TRANslator</span>
+                    
+                    <h4>Creador:</h4>
+                    <p>John Backus y su equipo en IBM</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Primer lenguaje de alto nivel ampliamente utilizado</li>
+                        <li>Diseñado para cálculo científico y técnico</li>
+                        <li>Sintaxis basada en notación matemática</li>
+                        <li>Lenguaje compilado de alto rendimiento</li>
+                        <li>Orientado a arrays y cálculos numéricos intensivos</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>FORTRAN se desarrolló para el IBM 704 y permitía escribir fórmulas matemáticas de manera más natural. El compilador las traducía a código máquina eficiente. Revolucionó la programación científica al reducir drásticamente el tiempo de desarrollo.</p>
+
+                    <h4>Evolución:</h4>
+                    <p>Ha tenido múltiples versiones: FORTRAN II (1958), FORTRAN IV (1962), FORTRAN 77 (1978), FORTRAN 90 (1991), hasta las versiones modernas. Aunque ha sido superado por otros lenguajes, todavía se utiliza en el ámbito universitario y en aplicaciones científicas legacy.</p>
+
+                    <div class="info-box">
+                        <strong>Legado:</strong> Posee una extensa biblioteca de subrutinas científicas acumuladas en más de 60 años de desarrollo.
+                    </div>
+                </div>
+
+                <div class="language-card">
+                    <h3>COBOL (1959)</h3>
+                    <span class="year-badge">COmmon Business Oriented Language</span>
+                    
+                    <h4>Creadores:</h4>
+                    <p>Comité CODASYL, con Grace Hopper como figura destacada</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Orientado a aplicaciones de negocios y gestión</li>
+                        <li>Sintaxis muy similar al inglés común</li>
+                        <li>Altamente portable entre diferentes sistemas</li>
+                        <li>Excelente para procesamiento de archivos y registros</li>
+                        <li>Código muy legible y autodocumentado</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>COBOL utiliza una estructura de cuatro divisiones: Identification (identificación del programa), Environment (descripción del entorno), Data (declaración de datos) y Procedure (lógica del programa). Esta estructura organizada facilita el mantenimiento de grandes sistemas empresariales.</p>
+
+                    <h4>Evolución:</h4>
+                    <p>Versiones principales: COBOL-60, COBOL-61, COBOL-65, COBOL-74, COBOL-85, COBOL-2002, COBOL-2014. A pesar de su antigüedad, COBOL aún procesa un porcentaje significativo de las transacciones empresariales mundiales, especialmente en el sector bancario.</p>
+
+                    <div class="highlight-box">
+                        <strong>Dato curioso:</strong> Se estima que el 70% de las transacciones comerciales del mundo aún pasan por sistemas COBOL.
+                    </div>
+                </div>
+
+                <div class="language-card">
+                    <h3>BASIC (1964)</h3>
+                    <span class="year-badge">Beginners All-purpose Symbolic Instruction Code</span>
+                    
+                    <h4>Creadores:</h4>
+                    <p>John G. Kemeny y Thomas E. Kurtz (Dartmouth College)</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Diseñado para principiantes y educación</li>
+                        <li>Sintaxis simple e intuitiva</li>
+                        <li>Originalmente interpretado (ejecución interactiva)</li>
+                        <li>Requiere poca memoria (ventaja en microcomputadoras)</li>
+                        <li>Versátil: aplicable a gestión y aplicaciones científicas</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>En sus versiones originales, BASIC utilizaba números de línea para organizar el código. Los programas se ejecutaban línea por línea mediante un intérprete, permitiendo prueba y corrección inmediatas. Esta simplicidad lo hizo ideal para los primeros ordenadores personales.</p>
+
+                    <h4>Evolución:</h4>
+                    <p>Desde sus orígenes, BASIC ha evolucionado dramáticamente:</p>
+                    <ul class="bullet-list">
+                        <li><strong>Altair BASIC (1975):</strong> Primera versión para microcomputadoras, desarrollada por Microsoft</li>
+                        <li><strong>GW-BASIC (1983):</strong> Incluido con MS-DOS</li>
+                        <li><strong>QuickBASIC (1985):</strong> Versión compilada de Microsoft</li>
+                        <li><strong>Visual Basic (1991):</strong> Introducción de programación visual</li>
+                        <li><strong>VB.NET (2001):</strong> Integración con .NET Framework</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong>Impacto:</strong> BASIC fue el primer lenguaje de programación para millones de personas en todo el mundo, popularizándose con computadoras como el ZX Spectrum, Commodore 64 y el IBM PC.
+                    </div>
+                </div>
+
+                <div class="language-card">
+                    <h3>LOGO (1967)</h3>
+                    <span class="year-badge">Lenguaje de programación educativo</span>
+                    
+                    <h4>Creador:</h4>
+                    <p>Seymour Papert (MIT), influenciado por Jean Piaget</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Diseñado específicamente para la enseñanza infantil</li>
+                        <li>Interfaz gráfica intuitiva (geometría de la tortuga)</li>
+                        <li>Basado en programación funcional y listas</li>
+                        <li>Soporta procedimientos recursivos</li>
+                        <li>Filosofía: "Los niños programan a los ordenadores"</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>LOGO introduce la programación mediante el control de una "tortuga" gráfica que responde a comandos simples como AVANZA, RETROCEDE, GIRADERECHA, GIRAIZQUIERDA. La tortuga lleva un lápiz que dibuja al moverse, creando figuras geométricas que ayudan a comprender conceptos matemáticos y lógicos.</p>
+
+                    <h4>Evolución:</h4>
+                    <p>Aunque tuvo gran acogida inicial en educación primaria y secundaria durante los años 80 y 90, su uso ha disminuido. Versiones modernas como StarLogo y NetLogo se enfocan en modelado y simulación. Su legado vive en lenguajes educativos modernos como Scratch.</p>
+                </div>
+
+                <div class="language-card">
+                    <h3>C (1972)</h3>
+                    <span class="year-badge">Lenguaje de sistemas</span>
+                    
+                    <h4>Creador:</h4>
+                    <p>Dennis Ritchie (Bell Labs)</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Lenguaje de propósito general de nivel medio</li>
+                        <li>Combina características de alto y bajo nivel</li>
+                        <li>Extremadamente portable entre plataformas</li>
+                        <li>Control directo sobre hardware y memoria</li>
+                        <li>Base de sistemas operativos modernos (UNIX, Linux)</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>C proporciona construcciones de alto nivel (funciones, estructuras de control) mientras permite acceso directo a memoria mediante punteros. Su compilador genera código máquina muy eficiente, haciéndolo ideal para programación de sistemas, drivers y aplicaciones donde el rendimiento es crítico.</p>
+
+                    <h4>Evolución:</h4>
+                    <ul class="bullet-list">
+                        <li><strong>C (1972):</strong> Versión original</li>
+                        <li><strong>K&R C (1978):</strong> Primera estandarización informal</li>
+                        <li><strong>ANSI C / C89 (1989):</strong> Primer estándar oficial</li>
+                        <li><strong>C99 (1999):</strong> Añadió características modernas</li>
+                        <li><strong>C11 (2011):</strong> Soporte para multihilo</li>
+                        <li><strong>C17/C18 (2018):</strong> Correcciones y aclaraciones</li>
+                    </ul>
+
+                    <h4>C++ (1984):</h4>
+                    <p>Bjarne Stroustrup extendió C con programación orientada a objetos, creando C++. Mantiene la eficiencia de C añadiendo clases, herencia, polimorfismo y templates, convirtiéndose en uno de los lenguajes más utilizados para desarrollo de software complejo.</p>
+                </div>
+
+                <div class="language-card">
+                    <h3>PASCAL (1970)</h3>
+                    <span class="year-badge">Lenguaje educativo estructurado</span>
+                    
+                    <h4>Creador:</h4>
+                    <p>Niklaus Wirth (Instituto Politécnico Federal de Zurich)</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Diseñado para enseñar programación estructurada</li>
+                        <li>Sintaxis clara y estricta</li>
+                        <li>Fuerte tipificación de datos</li>
+                        <li>Soporta recursividad y punteros</li>
+                        <li>Compilado a código nativo eficiente</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>Pascal enfatiza la estructura y organización del código mediante procedimientos y funciones bien definidos. Su sistema de tipos ayuda a detectar errores en tiempo de compilación. Es excelente para aprender conceptos fundamentales como descomposición modular, tipos de datos abstractos y algoritmos.</p>
+
+                    <h4>Evolución:</h4>
+                    <ul class="bullet-list">
+                        <li><strong>Pascal estándar (1970):</strong> Versión original</li>
+                        <li><strong>ISO Pascal (1983):</strong> Estandarización internacional</li>
+                        <li><strong>Turbo Pascal (1983):</strong> Compilador rápido de Borland que dominó el mercado</li>
+                        <li><strong>Object Pascal (1986):</strong> Extensión con programación orientada a objetos</li>
+                        <li><strong>Delphi (1995):</strong> Entorno de desarrollo visual basado en Object Pascal</li>
+                        <li><strong>Free Pascal (2000):</strong> Compilador multiplataforma de código abierto</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <strong>Legado:</strong> Aunque Borland dejó de dar soporte a Turbo Pascal en 2000, el lenguaje sigue vivo en Delphi y Free Pascal, utilizados para desarrollo de aplicaciones empresariales y educación.
+                    </div>
+                </div>
+
+                <div class="language-card">
+                    <h3>PROLOG (1972)</h3>
+                    <span class="year-badge">PROgramming in LOGic</span>
+                    
+                    <h4>Creadores:</h4>
+                    <p>Alain Colmerauer, Robert Kowalski y Philippe Roussel</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Lenguaje declarativo basado en lógica formal</li>
+                        <li>Programación mediante hechos y reglas</li>
+                        <li>Motor de inferencia automático</li>
+                        <li>Ideal para inteligencia artificial</li>
+                        <li>Retroceso automático (backtracking)</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>En PROLOG, el programador define una base de conocimientos con hechos y reglas lógicas. El sistema responde a consultas utilizando deducción lógica automática. En lugar de especificar cómo resolver un problema, se describe qué es el problema y PROLOG encuentra la solución mediante inferencia.</p>
+
+                    <h4>Aplicaciones:</h4>
+                    <ul class="bullet-list">
+                        <li>Sistemas expertos y bases de conocimiento</li>
+                        <li>Procesamiento de lenguaje natural</li>
+                        <li>Resolución de problemas lógicos</li>
+                        <li>Planificación y razonamiento automático</li>
+                        <li>Análisis semántico</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong>Paradigma único:</strong> PROLOG representa un enfoque radicalmente diferente a la programación imperativa, basándose completamente en la lógica de predicados de primer orden.
+                    </div>
+                </div>
+
+                <div class="language-card">
+                    <h3>ADA (1983)</h3>
+                    <span class="year-badge">Lenguaje del Departamento de Defensa de EE.UU.</span>
+                    
+                    <h4>Creador:</h4>
+                    <p>Jean Ichbiah y equipo Honeywell-Bull</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Diseñado para sistemas críticos y en tiempo real</li>
+                        <li>Fuertemente tipado y seguro</li>
+                        <li>Soporta programación concurrente nativa</li>
+                        <li>Modularidad y encapsulación avanzadas</li>
+                        <li>Orientado a grandes proyectos de larga duración</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>ADA fue diseñado con seguridad, fiabilidad y mantenibilidad como objetivos principales. Incorpora verificación exhaustiva en tiempo de compilación, control de excepciones robusto y mecanismos para programación concurrente que lo hacen ideal para sistemas donde los fallos pueden ser catastróficos.</p>
+
+                    <h4>Origen:</h4>
+                    <p>En 1975, el Departamento de Defensa USA tenía aproximadamente 400 lenguajes diferentes en uso, creando un caos logístico. Tras evaluar lenguajes existentes sin encontrar ninguno adecuado, convocaron un concurso internacional que ganó la propuesta "Green" de Ichbiah. El lenguaje se nombró ADA en honor a Ada Lovelace.</p>
+
+                    <h4>Versiones:</h4>
+                    <ul class="bullet-list">
+                        <li><strong>Ada 83:</strong> Versión original</li>
+                        <li><strong>Ada 95:</strong> Añadió orientación a objetos</li>
+                        <li><strong>Ada 2005:</strong> Mejoró la interfaz con otros lenguajes</li>
+                        <li><strong>Ada 2012:</strong> Programación por contratos</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="lenguajes-modernos">
+                <h2>Lenguajes de Programación Modernos</h2>
+
+                <div class="language-card">
+                    <h3>JAVA (1995)</h3>
+                    <span class="year-badge">Write Once, Run Anywhere</span>
+                    
+                    <h4>Creador:</h4>
+                    <p>James Gosling (Sun Microsystems, ahora Oracle)</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Orientado a objetos desde su diseño</li>
+                        <li>Multiplataforma mediante la JVM (Java Virtual Machine)</li>
+                        <li>Recolección automática de basura</li>
+                        <li>Seguridad incorporada y robustez</li>
+                        <li>Amplia biblioteca estándar</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>Java se compila a bytecode que se ejecuta en la JVM, permitiendo que el mismo programa funcione en cualquier sistema operativo con una JVM instalada. Esta portabilidad, junto con su seguridad y gestión automática de memoria, lo hizo ideal para aplicaciones empresariales e Internet.</p>
+
+                    <h4>Origen:</h4>
+                    <p>Inicialmente llamado Oak, fue desarrollado en 1990 para electrónica de consumo. Cuando ese mercado no prosperó, Bill Joy reconoció su potencial para Internet. En 1995 se relanzó como Java, coincidiendo con el auge de la World Wide Web.</p>
+
+                    <h4>Aplicaciones:</h4>
+                    <ul class="bullet-list">
+                        <li>Aplicaciones empresariales (Java EE)</li>
+                        <li>Desarrollo Android</li>
+                        <li>Aplicaciones web</li>
+                        <li>Big Data (Hadoop, Spark)</li>
+                        <li>Sistemas distribuidos</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <strong>Curiosidad:</strong> El nombre "Java" se eligió en una cafetería, inspirado por la marca de café. El logo del lenguaje es una taza de café humeante.
+                    </div>
+                </div>
+
+                <div class="language-card">
+                    <h3>Python (1991)</h3>
+                    <span class="year-badge">Beautiful is better than ugly</span>
+                    
+                    <h4>Creador:</h4>
+                    <p>Guido van Rossum</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Sintaxis limpia y legible</li>
+                        <li>Multiparadigma (orientado a objetos, funcional, imperativo)</li>
+                        <li>Tipado dinámico y fuerte</li>
+                        <li>Interpretado e interactivo</li>
+                        <li>Enorme ecosistema de bibliotecas</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>Python enfatiza la legibilidad del código mediante una sintaxis clara y el uso de indentación obligatoria. Su filosofía de diseño se resume en "El Zen de Python", que prioriza la simplicidad y la belleza del código. Es interpretado, lo que facilita el desarrollo rápido y la experimentación.</p>
+
+                    <h4>Aplicaciones:</h4>
+                    <ul class="bullet-list">
+                        <li>Ciencia de datos y análisis</li>
+                        <li>Inteligencia artificial y machine learning</li>
+                        <li>Desarrollo web (Django, Flask)</li>
+                        <li>Automatización y scripting</li>
+                        <li>Computación científica</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong>Popularidad:</strong> Python es uno de los lenguajes más populares del mundo, especialmente en data science, IA y educación, gracias a su facilidad de aprendizaje y potencia.
+                    </div>
+                </div>
+
+                <div class="language-card">
+                    <h3>C# (2001)</h3>
+                    <span class="year-badge">C Sharp - Microsoft's answer to Java</span>
+                    
+                    <h4>Creador:</h4>
+                    <p>Anders Hejlsberg (Microsoft)</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Orientado a objetos y fuertemente tipado</li>
+                        <li>Parte del ecosistema .NET</li>
+                        <li>Sintaxis derivada de C y C++</li>
+                        <li>Soporte para programación asíncrona</li>
+                        <li>LINQ para consultas integradas</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>C# se compila a Common Intermediate Language (CIL) que se ejecuta en el Common Language Runtime (CLR) de .NET. Combina la potencia de C++ con la productividad de lenguajes modernos, ofreciendo características avanzadas como delegados, eventos, propiedades y recolección de basura.</p>
+
+                    <h4>Evolución:</h4>
+                    <p>Desde C# 1.0 (2001) hasta C# 12 (2023), el lenguaje ha incorporado constantemente nuevas características como generics, LINQ, async/await, pattern matching, records y más, manteniéndose a la vanguardia de la innovación en lenguajes de programación.</p>
+                </div>
+
+                <div class="language-card">
+                    <h3>PHP (1995)</h3>
+                    <span class="year-badge">Hypertext Preprocessor</span>
+                    
+                    <h4>Creador:</h4>
+                    <p>Rasmus Lerdorf</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Diseñado específicamente para desarrollo web</li>
+                        <li>Interpretado del lado del servidor</li>
+                        <li>Integración nativa con HTML</li>
+                        <li>Multiplataforma y open source</li>
+                        <li>Amplio soporte para bases de datos</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>PHP se ejecuta en el servidor web, procesando scripts antes de enviar el resultado al navegador. Permite generar contenido dinámico, manejar sesiones, procesar formularios y conectarse a bases de datos. Su facilidad de implementación lo hizo extremadamente popular para sitios web.</p>
+
+                    <h4>Legado:</h4>
+                    <p>PHP impulsa aproximadamente el 77% de los sitios web cuyo lenguaje del lado del servidor se conoce, incluyendo WordPress, Facebook (originalmente), Wikipedia y muchos sistemas de gestión de contenido (CMS).</p>
+                </div>
+
+                <div class="language-card">
+                    <h3>Swift (2014)</h3>
+                    <span class="year-badge">Lenguaje de Apple</span>
+                    
+                    <h4>Creador:</h4>
+                    <p>Chris Lattner y equipo de Apple</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Moderno, seguro y expresivo</li>
+                        <li>Sintaxis concisa y amigable</li>
+                        <li>Interoperable con Objective-C</li>
+                        <li>Gestión automática de memoria</li>
+                        <li>Alto rendimiento cercano a C++</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>Swift fue diseñado como reemplazo de Objective-C para el ecosistema Apple (iOS, macOS, watchOS, tvOS). Combina paradigmas modernos de programación con seguridad en tiempo de compilación y rendimiento optimizado. Su sintaxis clara reduce errores comunes y mejora la productividad.</p>
+
+                    <h4>Aplicaciones:</h4>
+                    <ul class="bullet-list">
+                        <li>Desarrollo de apps iOS y macOS</li>
+                        <li>Desarrollo de apps watchOS y tvOS</li>
+                        <li>Desarrollo del lado del servidor</li>
+                        <li>Machine learning en dispositivos Apple</li>
+                    </ul>
+                </div>
+
+                <div class="language-card">
+                    <h3>Rust (2010-2015)</h3>
+                    <span class="year-badge">Safety without garbage collection</span>
+                    
+                    <h4>Creador:</h4>
+                    <p>Graydon Hoare (Mozilla Research)</p>
+
+                    <h4>Características:</h4>
+                    <ul class="features">
+                        <li>Seguridad de memoria sin recolector de basura</li>
+                        <li>Sistema de ownership único</li>
+                        <li>Prevención de race conditions en tiempo de compilación</li>
+                        <li>Rendimiento comparable a C/C++</li>
+                        <li>Zero-cost abstractions</li>
+                    </ul>
+
+                    <h4>Funcionamiento:</h4>
+                    <p>Rust utiliza un sistema de ownership y borrowing que garantiza seguridad de memoria en tiempo de compilación sin necesidad de garbage collector. Esto elimina errores comunes como acceso a memoria liberada, doble liberación y race conditions, manteniendo el rendimiento de lenguajes de sistemas.</p>
+
+                    <h4>Aplicaciones:</h4>
+                    <ul class="bullet-list">
+                        <li>Programación de sistemas</li>
+                        <li>Desarrollo de navegadores (Firefox)</li>
+                        <li>Blockchain y criptomonedas</li>
+                        <li>Sistemas embebidos</li>
+                        <li>Desarrollo de herramientas de alto rendimiento</li>
+                    </ul>
+                </div>
+
+                <div class="language-card">
+                    <h3>JavaScript / TypeScript</h3>
+                    <span class="year-badge">JavaScript (1995) / TypeScript (2012)</span>
+                    
+                    <h4>Creadores:</h4>
+                    <p>JavaScript: Brendan Eich (Netscape)<br>TypeScript: Anders Hejlsberg (Microsoft)</p>
+
+                    <h4>JavaScript - Características:</h4>
+                    <ul class="features">
+                        <li>Lenguaje del lado del cliente en navegadores</li>
+                        <li>También usado del lado del servidor (Node.js)</li>
+                        <li>Tipado dinámico y débil</li>
+                        <li>Multiparadigma (funcional, orientado a objetos, imperativo)</li>
+                        <li>Basado en prototipos</li>
+                    </ul>
+
+                    <h4>TypeScript - Mejoras:</h4>
+                    <ul class="features">
+                        <li>Superset de JavaScript con tipado estático opcional</li>
+                        <li>Detección de errores en tiempo de compilación</li>
+                        <li>Mejor soporte para IDEs (autocompletado, refactoring)</li>
+                        <li>Interfaces y tipos avanzados</li>
+                        <li>Compila a JavaScript estándar</li>
+                    </ul>
+
+                    <h4>Ecosistema:</h4>
+                    <p>JavaScript/TypeScript domina el desarrollo web moderno con frameworks como React, Angular, Vue, Next.js, y entornos como Node.js para backend. Es el único lenguaje que se ejecuta nativamente en todos los navegadores web.</p>
+                </div>
+            </section>
+
+            <section id="comparacion">
+                <h2>Comparación de Lenguajes por Características</h2>
+
+                <h3>Tabla Comparativa: Paradigmas y Usos</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Lenguaje</th>
+                            <th>Año</th>
+                            <th>Paradigma Principal</th>
+                            <th>Uso Principal</th>
+                            <th>Tipado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>FORTRAN</strong></td>
+                            <td>1957</td>
+                            <td>Imperativo</td>
+                            <td>Cálculo científico</td>
+                            <td>Estático</td>
+                        </tr>
+                        <tr>
+                            <td><strong>COBOL</strong></td>
+                            <td>1959</td>
+                            <td>Imperativo</td>
+                            <td>Aplicaciones de negocios</td>
+                            <td>Estático</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BASIC</strong></td>
+                            <td>1964</td>
+                            <td>Imperativo</td>
+                            <td>Educación, uso general</td>
+                            <td>Dinámico</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LOGO</strong></td>
+                            <td>1967</td>
+                            <td>Funcional</td>
+                            <td>Educación infantil</td>
+                            <td>Dinámico</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pascal</strong></td>
+                            <td>1970</td>
+                            <td>Imperativo estructurado</td>
+                            <td>Educación, aplicaciones generales</td>
+                            <td>Estático fuerte</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C</strong></td>
+                            <td>1972</td>
+                            <td>Imperativo procedimental</td>
+                            <td>Sistemas, aplicaciones generales</td>
+                            <td>Estático</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PROLOG</strong></td>
+                            <td>1972</td>
+                            <td>Lógico declarativo</td>
+                            <td>Inteligencia artificial</td>
+                            <td>Sin tipos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C++</strong></td>
+                            <td>1984</td>
+                            <td>Orientado a objetos</td>
+                            <td>Aplicaciones complejas, juegos</td>
+                            <td>Estático</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Python</strong></td>
+                            <td>1991</td>
+                            <td>Multiparadigma</td>
+                            <td>Data science, scripting, web</td>
+                            <td>Dinámico fuerte</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Java</strong></td>
+                            <td>1995</td>
+                            <td>Orientado a objetos</td>
+                            <td>Aplicaciones empresariales</td>
+                            <td>Estático fuerte</td>
+                        </tr>
+                        <tr>
+                            <td><strong>JavaScript</strong></td>
+                            <td>1995</td>
+                            <td>Multiparadigma</td>
+                            <td>Desarrollo web</td>
+                            <td>Dinámico débil</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PHP</strong></td>
+                            <td>1995</td>
+                            <td>Imperativo</td>
+                            <td>Desarrollo web backend</td>
+                            <td>Dinámico débil</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C#</strong></td>
+                            <td>2001</td>
+                            <td>Orientado a objetos</td>
+                            <td>Aplicaciones .NET, juegos</td>
+                            <td>Estático fuerte</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Swift</strong></td>
+                            <td>2014</td>
+                            <td>Multiparadigma</td>
+                            <td>Apps iOS/macOS</td>
+                            <td>Estático fuerte</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rust</strong></td>
+                            <td>2015</td>
+                            <td>Multiparadigma</td>
+                            <td>Programación de sistemas</td>
+                            <td>Estático fuerte</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Lenguajes por Velocidad de Ejecución</h3>
+                <div class="info-box">
+                    <h4>⚡ Muy Rápidos (Compilados nativos):</h4>
+                    <ul class="bullet-list">
+                        <li>C, C++, Rust, Fortran</li>
+                        <li>Compilación directa a código máquina</li>
+                        <li>Control fino sobre memoria y recursos</li>
+                    </ul>
+
+                    <h4>🏃 Rápidos (Compilados a bytecode):</h4>
+                    <ul class="bullet-list">
+                        <li>Java, C#, Swift</li>
+                        <li>Just-In-Time compilation</li>
+                        <li>Optimizaciones en tiempo de ejecución</li>
+                    </ul>
+
+                    <h4>🚶 Moderados (Interpretados optimizados):</h4>
+                    <ul class="bullet-list">
+                        <li>Python (con PyPy), JavaScript (motores modernos)</li>
+                        <li>JIT compilation selectivo</li>
+                        <li>Optimizaciones dinámicas</li>
+                    </ul>
+
+                    <h4>🐢 Lentos (Interpretados puros):</h4>
+                    <ul class="bullet-list">
+                        <li>BASIC interpretado, PHP clásico, LOGO</li>
+                        <li>Interpretación línea por línea</li>
+                        <li>Priorizan facilidad de desarrollo sobre velocidad</li>
+                    </ul>
+                </div>
+
+                <h3>Popularidad y Tendencias Actuales</h3>
+                <div class="highlight-box">
+                    <h4>🔥 Lenguajes más demandados (2024-2026):</h4>
+                    <ol>
+                        <li><strong>Python:</strong> Domina en IA, data science y automatización</li>
+                        <li><strong>JavaScript/TypeScript:</strong> Estándar para desarrollo web</li>
+                        <li><strong>Java:</strong> Persiste en aplicaciones empresariales</li>
+                        <li><strong>C#:</strong> Fuerte en desarrollo de juegos (Unity) y .NET</li>
+                        <li><strong>C++:</strong> Esencial en sistemas, juegos AAA y aplicaciones de alto rendimiento</li>
+                        <li><strong>Rust:</strong> Crecimiento acelerado en sistemas críticos</li>
+                        <li><strong>Go:</strong> Popular para microservicios y cloud</li>
+                        <li><strong>Swift:</strong> Dominante en ecosistema Apple</li>
+                    </ol>
+
+                    <h4>📉 Lenguajes en declive:</h4>
+                    <ul class="bullet-list">
+                        <li>COBOL, FORTRAN: Mantenimiento legacy</li>
+                        <li>Pascal: Principalmente educativo</li>
+                        <li>Visual Basic: Reemplazado por C# y .NET</li>
+                        <li>Perl: Superado por Python y Ruby</li>
+                    </ul>
+                </div>
+
+                <h3>Recursos de Aprendizaje</h3>
+                <div class="language-card">
+                    <h4>Enlaces útiles:</h4>
+                    <ul class="features">
+                        <li><a href="https://www.tiobe.com/tiobe-index/" class="link-external" target="_blank">TIOBE Index</a> - Ranking de popularidad de lenguajes</li>
+                        <li><a href="https://insights.stackoverflow.com/survey" class="link-external" target="_blank">Stack Overflow Survey</a> - Encuesta anual de desarrolladores</li>
+                        <li><a href="https://github.com/trending" class="link-external" target="_blank">GitHub Trending</a> - Proyectos y lenguajes en tendencia</li>
+                        <li><a href="https://www.w3schools.com/" class="link-external" target="_blank">W3Schools</a> - Tutoriales de programación</li>
+                        <li><a href="https://www.codecademy.com/" class="link-external" target="_blank">Codecademy</a> - Cursos interactivos</li>
+                        <li><a href="https://exercism.org/" class="link-external" target="_blank">Exercism</a> - Práctica guiada en múltiples lenguajes</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h2>Conclusión</h2>
+                <div class="intro">
+                    <p>La evolución de los lenguajes de programación refleja la constante búsqueda de mayor abstracción, seguridad y productividad. Desde el código binario hasta los lenguajes modernos con características avanzadas, cada generación ha construido sobre los logros de la anterior.</p>
+
+                    <p>Hoy en día, no existe un "mejor" lenguaje universal. La elección depende del dominio de aplicación, requisitos de rendimiento, ecosistema de herramientas y preferencias del equipo. Los lenguajes clásicos como C y Java continúan siendo relevantes, mientras que lenguajes modernos como Python, Rust y TypeScript abordan nuevos desafíos.</p>
+
+                    <p>El futuro promete lenguajes aún más expresivos, seguros y eficientes, posiblemente con mayor integración de inteligencia artificial y capacidades de verificación formal. La programación continúa evolucionando, democratizándose y expandiendo sus fronteras.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>💡 Reflexión Final:</h4>
+                    <p>Cada lenguaje de programación es una herramienta creada para resolver problemas específicos. Comprender su historia y evolución nos ayuda a elegir la herramienta adecuada para cada tarea y nos prepara para los lenguajes del futuro.</p>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p><strong>Historia y Evolución de los Lenguajes de Programación</strong></p>
+            <p>Documento educativo - 2026</p>
+            <p>Basado en investigación histórica y documentación técnica</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">
+                <em>"El conocimiento del pasado ilumina el camino del futuro"</em>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
